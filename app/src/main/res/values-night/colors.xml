@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+        <color name="bg_tela">#17141F</color>
+        <color name="bg_cartao">#241F33</color>
+        <color name="campo_fundo">#2E2840</color>
+        <color name="borda">#3D3558</color>
+        <color name="texto">#EDE7FF</color>
+        <color name="texto_suave">#B3A8D1</color>
+        <color name="texto_dica">#8277A3</color>
+        <color name="destaque">#B79CF0</color>
+        <color name="icone">#B79CF0</color>
+        <color name="verde">#7FC4A3</color>
+        <color name="vermelho">#E58CA3</color>
+        <color name="aviso">#F0B96B</color>
+        <color name="grad_topo">#17141F</color>
+        <color name="grad_base">#1F1830</color>
+        <color name="roxo_medio">#7B65C0</color>
+        <color name="lavanda">#3A3254</color>
+        <color name="lilas_claro">#3D3558</color>
+</resources>

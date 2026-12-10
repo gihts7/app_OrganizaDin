@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+        <color name="black">#FF000000</color>
+        <color name="white">#FFFFFFFF</color>
+        <color name="roxo_escuro">#4B3F72</color>
+        <color name="roxo_medio">#6D5AA6</color>
+        <color name="lilas">#A98DD9</color>
+        <color name="lilas_claro">#DCCFF7</color>
+        <color name="lavanda">#E9E4FB</color>
+        <color name="fundo">#F4F0FF</color>
+        <color name="branco">#FFFFFF</color>
+        <color name="texto_secundario">#80749E</color>
+
+        <!-- cores do app (tem versão escura em values-night) -->
+        <color name="bg_tela">#F3EFFF</color>
+        <color name="bg_logo">#F3EFFF</color>
+        <color name="bg_cartao">#FFFFFF</color>
+        <color name="campo_fundo">#FFFFFF</color>
+        <color name="borda">#E5DCF7</color>
+        <color name="texto">#4B3F72</color>
+        <color name="texto_suave">#80749E</color>
+        <color name="texto_dica">#A69ABB</color>
+        <color name="destaque">#896FC5</color>
+        <color name="icone">#6D5AA6</color>
+        <color name="verde">#50856B</color>
+        <color name="vermelho">#C56D83</color>
+        <color name="aviso">#B7791F</color>
+        <color name="grad_topo">#F3EFFF</color>
+        <color name="grad_base">#E2D8FA</color>
+</resources>

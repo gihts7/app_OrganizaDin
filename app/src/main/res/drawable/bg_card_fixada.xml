@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <solid android:color="@color/bg_cartao" />
+
+    <corners android:radius="16dp" />
+
+    <!-- borda mais forte para destacar a planilha fixada -->
+    <stroke
+        android:width="2dp"
+        android:color="@color/destaque" />
+
+</shape>

@@ -1,0 +1,909 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity5">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@color/bg_tela"
+        android:orientation="vertical"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- CABEÇALHO ORIGINAL -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="100dp"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/imageView2"
+                android:layout_width="52dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:contentDescription="Logo OrganizaDin"
+                app:srcCompat="@drawable/icone" />
+
+            <TextView
+                android:id="@+id/textView3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="40dp"
+                android:layout_marginEnd="50dp"
+                android:layout_weight="1"
+                android:fontFamily="@font/poppins_bold"
+                android:text="Nova planilha"
+                android:textAlignment="center"
+                android:textColor="@color/destaque"
+                android:textSize="24sp" />
+
+        </LinearLayout>
+
+        <!-- CONTEÚDO -->
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fillViewport="true"
+            android:clipToPadding="false"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="24dp">
+
+                <!-- NOME DA PLANILHA -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:fontFamily="@font/poppins_bold"
+                    android:text="Vamos organizar?"
+                    android:textColor="@color/texto"
+                    android:textSize="22sp" />
+
+                <EditText
+                    android:id="@+id/edtNomePlanilha"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginBottom="20dp"
+                    android:background="@drawable/bg_campo"
+                    android:fontFamily="@font/poppins"
+                    android:hint="Nome da planilha"
+                    android:inputType="textCapSentences"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:singleLine="true"
+                    android:textColor="@color/texto"
+                    android:textColorHint="@color/texto_dica"
+                    android:textSize="13sp" />
+
+                <!-- REFERÊNCIA DA PLANILHA E META DE SALDO -->
+                <TextView
+                    android:id="@+id/txtTituloPeriodo"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_bold" android:text="Período e meta de saldo"
+                    android:textColor="@color/texto" android:textSize="13sp" />
+                <LinearLayout
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="6dp" android:layout_marginBottom="14dp">
+                    <LinearLayout android:id="@+id/boxMesReferencia" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:background="@drawable/bg_campo" android:gravity="center_vertical" android:orientation="horizontal">
+                        <Spinner android:id="@+id/spnMesReferencia" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:background="@android:color/transparent" />
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingEnd="10dp" android:text="▾" android:textColor="@color/destaque" android:textSize="14sp" />
+                    </LinearLayout>
+                    <EditText android:id="@+id/edtAnoReferencia" android:layout_width="82dp" android:layout_height="48dp" android:layout_marginStart="8dp" android:background="@drawable/bg_campo" android:fontFamily="@font/poppins" android:hint="Ano" android:inputType="number" android:paddingStart="10dp" android:textColor="@color/texto" android:textSize="12sp" />
+                    <EditText android:id="@+id/edtMetaSaldo" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" android:layout_marginStart="8dp" android:background="@drawable/bg_campo" android:fontFamily="@font/poppins" android:hint="Meta (R$)" android:inputType="number" android:paddingStart="10dp" android:textColor="@color/texto" android:textSize="12sp" />
+                </LinearLayout>
+                <TextView android:id="@+id/txtAvisoMeta" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" android:fontFamily="@font/poppins" android:textColor="@color/destaque" android:textSize="11sp" android:padding="8dp" android:background="@drawable/bg_card" android:layout_marginBottom="12dp" />
+
+                <!-- BLOCO DE GANHOS -->
+                <LinearLayout
+                    android:id="@+id/blocoGanhos"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <!-- TÍTULO GANHOS -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/poppins_bold"
+                            android:text="Meus ganhos"
+                            android:textColor="@color/texto"
+                            android:textSize="17sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_icone"
+                            android:padding="6dp"
+                            android:text="+"
+                            android:textColor="@color/icone"
+                            android:textSize="20sp" />
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:layout_marginBottom="14dp"
+                        android:fontFamily="@font/poppins"
+                        android:text="Registre tudo o que você recebe."
+                        android:textColor="@color/texto_suave"
+                        android:textSize="11sp" />
+
+                    <!-- DESCRIÇÃO DO GANHO -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppins_bold"
+                        android:text="Descrição"
+                        android:textColor="@color/texto"
+                        android:textSize="12sp" />
+
+                    <EditText
+                        android:id="@+id/edtDescricaoGanho"
+                        android:layout_width="match_parent"
+                        android:layout_height="46dp"
+                        android:layout_marginTop="5dp"
+                        android:background="@drawable/bg_campo"
+                        android:fontFamily="@font/poppins"
+                        android:hint="Ex.: Salário"
+                        android:inputType="textCapSentences"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:singleLine="true"
+                        android:textColor="@color/texto"
+                        android:textColorHint="@color/texto_dica"
+                        android:textSize="12sp" />
+
+                    <!-- VALOR DO GANHO -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:fontFamily="@font/poppins_bold"
+                        android:text="Valor (R$)"
+                        android:textColor="@color/texto"
+                        android:textSize="12sp" />
+
+                    <EditText
+                        android:id="@+id/edtValorGanho"
+                        android:layout_width="match_parent"
+                        android:layout_height="46dp"
+                        android:layout_marginTop="5dp"
+                        android:background="@drawable/bg_campo"
+                        android:hint="0,00"
+                        android:inputType="number"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:singleLine="true"
+                        android:textColor="@color/texto"
+                        android:textColorHint="@color/texto_dica"
+                        android:textSize="12sp"
+                        android:fontFamily="@font/poppins" />
+
+                    <!-- DATA E CATEGORIA DO GANHO -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="8dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/poppins_bold"
+                                android:text="Data"
+                                android:textColor="@color/texto"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/txtDataGanho"
+                                android:layout_width="match_parent"
+                                android:layout_height="46dp"
+                                android:layout_marginTop="5dp"
+                                android:background="@drawable/bg_campo"
+                                android:fontFamily="@font/poppins"
+                                android:gravity="center_vertical"
+                                android:paddingStart="12dp"
+                                android:paddingEnd="12dp"
+                                android:text="--/--/----"
+                                android:textColor="@color/texto"
+                                android:textSize="12sp" />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/poppins_bold"
+                                android:text="Categoria"
+                                android:textColor="@color/texto"
+                                android:textSize="12sp" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="46dp"
+                                android:layout_marginTop="5dp"
+                                android:background="@drawable/bg_campo"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <Spinner
+                                    android:id="@+id/spnCategoriaGanho"
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="1"
+                                    android:background="@android:color/transparent" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:paddingEnd="12dp"
+                                    android:text="▾"
+                                    android:textColor="@color/destaque"
+                                    android:textSize="14sp" />
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <!-- ADICIONAR GANHO -->
+                    <Button
+                        android:id="@+id/btnAdicionarGanho"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_botao_roxo"
+                        android:backgroundTint="@null"
+                        android:fontFamily="@font/poppins_bold"
+                        android:text="+ Adicionar ganho"
+                        android:textAllCaps="false"
+                        android:textColor="#FFFFFF"
+                        android:textSize="12sp" />
+
+                    <Button
+                        android:id="@+id/btnGanhoRecorrente"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:layout_marginTop="7dp"
+                        android:background="@drawable/bg_campo"
+                        android:backgroundTint="@null"
+                        android:fontFamily="@font/poppins_bold"
+                        android:text="+ Configurar ganho recorrente"
+                        android:textAllCaps="false"
+                        android:textColor="@color/texto"
+                        android:textSize="11sp" />
+
+                    <Button
+                        android:id="@+id/btnGerenciarGanhoRecorrente"
+                        android:layout_width="match_parent"
+                        android:layout_height="38dp"
+                        android:layout_marginTop="4dp"
+                        android:background="@android:color/transparent"
+                        android:backgroundTint="@null"
+                        android:fontFamily="@font/poppins"
+                        android:text="Editar ou encerrar uma recorrência"
+                        android:textAllCaps="false"
+                        android:textColor="@color/texto"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+
+                    <!-- LISTA DE GANHOS -->
+                    <LinearLayout
+                        android:id="@+id/listaGanhos"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="vertical" />
+
+                    <!-- TOTAL DE GANHOS -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="14dp"
+                        android:background="@color/borda" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/poppins_bold"
+                            android:text="Total de ganhos"
+                            android:textColor="@color/texto"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/txtTotalGanhos"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/poppins_bold"
+                            android:text="R$ 0,00"
+                            android:textColor="@color/verde"
+                            android:textSize="16sp" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- BLOCO DE GASTOS -->
+                <LinearLayout
+                    android:id="@+id/blocoGastos"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="14dp">
+
+                    <!-- TÍTULO GASTOS -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/poppins_bold"
+                            android:text="Meus gastos"
+                            android:textColor="@color/texto"
+                            android:textSize="17sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_icone"
+                            android:padding="6dp"
+                            android:text="−"
+                            android:textColor="@color/destaque"
+                            android:textSize="20sp" />
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:layout_marginBottom="14dp"
+                        android:fontFamily="@font/poppins"
+                        android:text="Registre suas despesas."
+                        android:textColor="@color/texto_suave"
+                        android:textSize="11sp" />
+
+                    <!-- DESCRIÇÃO DO GASTO -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppins_bold"
+                        android:text="Descrição"
+                        android:textColor="@color/texto"
+                        android:textSize="12sp" />
+
+                    <EditText
+                        android:id="@+id/edtDescricaoGasto"
+                        android:layout_width="match_parent"
+                        android:layout_height="46dp"
+                        android:layout_marginTop="5dp"
+                        android:background="@drawable/bg_campo"
+                        android:fontFamily="@font/poppins"
+                        android:hint="Ex.: Conta de luz"
+                        android:inputType="textCapSentences"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:singleLine="true"
+                        android:textColor="@color/texto"
+                        android:textColorHint="@color/texto_dica"
+                        android:textSize="12sp" />
+
+                    <!-- VALOR DO GASTO -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:fontFamily="@font/poppins_bold"
+                        android:text="Valor (R$)"
+                        android:textColor="@color/texto"
+                        android:textSize="12sp" />
+
+                    <EditText
+                        android:id="@+id/edtValorGasto"
+                        android:layout_width="match_parent"
+                        android:layout_height="46dp"
+                        android:layout_marginTop="5dp"
+                        android:background="@drawable/bg_campo"
+                        android:fontFamily="@font/poppins"
+                        android:hint="0,00"
+                        android:inputType="number"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:singleLine="true"
+                        android:textColor="@color/texto"
+                        android:textColorHint="@color/texto_dica"
+                        android:textSize="12sp" />
+
+                    <!-- DATA E CATEGORIA DO GASTO -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="8dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/poppins_bold"
+                                android:text="Data"
+                                android:textColor="@color/texto"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/txtDataGasto"
+                                android:layout_width="match_parent"
+                                android:layout_height="46dp"
+                                android:layout_marginTop="5dp"
+                                android:background="@drawable/bg_campo"
+                                android:fontFamily="@font/poppins"
+                                android:gravity="center_vertical"
+                                android:paddingStart="12dp"
+                                android:paddingEnd="12dp"
+                                android:text="--/--/----"
+                                android:textColor="@color/texto"
+                                android:textSize="12sp" />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/poppins_bold"
+                                android:text="Categoria"
+                                android:textColor="@color/texto"
+                                android:textSize="12sp" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="46dp"
+                                android:layout_marginTop="5dp"
+                                android:background="@drawable/bg_campo"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <Spinner
+                                    android:id="@+id/spnCategoriaGasto"
+                                    android:layout_width="0dp"
+                                    android:layout_height="match_parent"
+                                    android:layout_weight="1"
+                                    android:background="@android:color/transparent" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:paddingEnd="12dp"
+                                    android:text="▾"
+                                    android:textColor="@color/destaque"
+                                    android:textSize="14sp" />
+
+                            </LinearLayout>
+
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <!-- ADICIONAR GASTO -->
+                    <Button
+                        android:id="@+id/btnAdicionarGasto"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_botao_roxo"
+                        android:backgroundTint="@null"
+                        android:fontFamily="@font/poppins_bold"
+                        android:text="+ Adicionar gasto"
+                        android:textAllCaps="false"
+                        android:textColor="#FFFFFF"
+                        android:textSize="12sp" />
+
+                    <Button
+                        android:id="@+id/btnDespesaRecorrente"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:layout_marginTop="7dp"
+                        android:background="@drawable/bg_campo"
+                        android:backgroundTint="@null"
+                        android:fontFamily="@font/poppins_bold"
+                        android:text="+ Configurar despesa recorrente"
+                        android:textAllCaps="false"
+                        android:textColor="@color/branco"
+                        android:textSize="11sp" />
+
+                    <Button
+                        android:id="@+id/btnEncerrarRecorrencia"
+                        android:layout_width="match_parent"
+                        android:layout_height="38dp"
+                        android:layout_marginTop="4dp"
+                        android:background="@android:color/transparent"
+                        android:backgroundTint="@null"
+                        android:fontFamily="@font/poppins"
+                        android:text="Editar ou encerrar uma recorrência"
+                        android:textAllCaps="false"
+                        android:textColor="@color/texto"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <!-- LISTA DE GASTOS -->
+                    <LinearLayout
+                        android:id="@+id/listaGastos"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="vertical" />
+
+                    <!-- TOTAL DE GASTOS -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="14dp"
+                        android:background="@color/borda" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/poppins_bold"
+                            android:text="Gastos pagos"
+                            android:textColor="@color/texto"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/txtTotalGastos"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/poppins_bold"
+                            android:text="R$ 0,00"
+                            android:textColor="@color/vermelho"
+                            android:textSize="16sp" />
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- GRÁFICO DE GASTOS POR CATEGORIA -->
+                <LinearLayout
+                    android:id="@+id/cardGrafico"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppins_bold"
+                        android:text="Gastos por categoria"
+                        android:textColor="@color/texto"
+                        android:textSize="17sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:layout_marginBottom="10dp"
+                        android:fontFamily="@font/poppins"
+                        android:text="Para onde foi o seu dinheiro."
+                        android:textColor="@color/texto_suave"
+                        android:textSize="11sp" />
+
+                    <com.example.myapplication.PizzaView
+                        android:id="@+id/pizzaGastos"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+
+                </LinearLayout>
+
+                <!-- RESUMO FINAL -->
+                <LinearLayout
+                    android:id="@+id/cardResumo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="18dp"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppins_bold"
+                        android:text="Resumo financeiro"
+                        android:textColor="@color/texto"
+                        android:textSize="17sp" />
+
+                    <!-- GANHOS NO RESUMO -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/poppins"
+                            android:text="Ganhos"
+                            android:textColor="@color/texto_suave"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/txtResumoGanhos"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/poppins"
+                            android:text="R$ 0,00"
+                            android:textColor="@color/verde"
+                            android:textSize="13sp" />
+
+                    </LinearLayout>
+
+                    <!-- GASTOS NO RESUMO -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/poppins"
+                            android:text="Gastos pagos"
+                            android:textColor="@color/texto_suave"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/txtResumoGastos"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/poppins"
+                            android:text="R$ 0,00"
+                            android:textColor="@color/vermelho"
+                            android:textSize="13sp" />
+
+                    </LinearLayout>
+
+                    <!-- A PAGAR (só aparece quando há despesa pendente) -->
+                    <LinearLayout
+                        android:id="@+id/rowResumoPendentes"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/poppins"
+                            android:text="A pagar"
+                            android:textColor="@color/texto_suave"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/txtResumoPendentes"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/poppins"
+                            android:text="R$ 0,00"
+                            android:textColor="@color/aviso"
+                            android:textSize="13sp" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/rowResumoReceber"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/poppins"
+                            android:text="A receber"
+                            android:textColor="@color/texto_suave"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/txtResumoReceber"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/poppins"
+                            android:text="R$ 0,00"
+                            android:textColor="@color/verde"
+                            android:textSize="13sp" />
+
+                    </LinearLayout>
+
+                    <!-- TRANSFERÊNCIAS (só aparece quando há transferência na planilha) -->
+                    <LinearLayout
+                        android:id="@+id/rowResumoTransf"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/poppins"
+                            android:text="Transferências"
+                            android:textColor="@color/texto_suave"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/txtResumoTransf"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/poppins"
+                            android:text="R$ 0,00"
+                            android:textColor="@color/texto"
+                            android:textSize="13sp" />
+
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="14dp"
+                        android:layout_marginBottom="14dp"
+                        android:background="@color/borda" />
+
+                    <!-- SALDO FINAL -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppins_bold"
+                        android:text="Saldo atual"
+                        android:textColor="@color/texto"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/txtSaldoFinal"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/poppins_bold"
+                        android:text="R$ 0,00"
+                        android:textColor="@color/destaque"
+                        android:textSize="28sp" />
+
+                    <TextView
+                        android:id="@+id/txtSaldoPrevisto"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/poppins"
+                        android:text=""
+                        android:textColor="@color/texto_suave"
+                        android:textSize="11sp"
+                        android:visibility="gone" />
+
+                </LinearLayout>
+
+                <!-- SALVAR PLANILHA -->
+                <Button
+                    android:id="@+id/btnCriarPlanilha"
+                    android:layout_width="match_parent"
+                    android:layout_height="54dp"
+                    android:background="@drawable/bg_botao_roxo"
+                    android:backgroundTint="@null"
+                    android:fontFamily="@font/poppins_bold"
+                    android:text="Salvar planilha"
+                    android:textAllCaps="false"
+                    android:textColor="#FFFFFF"
+                    android:textSize="15sp" />
+
+                <!-- CANCELAR -->
+                <Button
+                    android:id="@+id/btnCancelarPlanilha"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="6dp"
+                    android:backgroundTint="@android:color/transparent"
+                    android:fontFamily="@font/poppins_bold"
+                    android:text="Cancelar"
+                    android:textAllCaps="false"
+                    android:textColor="@color/destaque"
+                    android:textSize="14sp" />
+
+            </LinearLayout>
+
+        </ScrollView>
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
